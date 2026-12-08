@@ -1,0 +1,148 @@
+:root {
+	--text: #1f2937;
+	--muted: #64748b;
+	--primary: #2563eb;
+	--primary-hover: #1d4ed8;
+	--success: #16a34a;
+	--card: rgba(255,255,255,0.9);
+	--card-strong: rgba(255,255,255,0.96);
+	--border: rgba(37,99,235,0.12);
+	--shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 32px 16px;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--text);
+	background:
+		linear-gradient(rgba(7,16,24,0.28), rgba(7,16,24,0.34)),
+		url('images/zoo2.png') center center / cover fixed no-repeat;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	backdrop-filter: blur(1.5px);
+	z-index: -1;
+}
+
+.container {
+	width: min(100%, 860px);
+	margin: 0 auto;
+	padding: 28px;
+	border-radius: 28px;
+	background: var(--card);
+	border: 1px solid rgba(255,255,255,0.3);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	position: relative;
+}
+
+.back-btn {
+	position: absolute;
+	top: 24px;
+	left: 24px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+	background: rgba(255,255,255,0.78);
+	border: 1px solid rgba(255,255,255,0.55);
+	transition: 0.2s ease;
+}
+
+.back-btn:hover {
+	transform: translateY(-1px);
+	background: rgba(255,255,255,0.92);
+}
+
+h1 {
+	margin: 10px 0 26px;
+	text-align: center;
+	font-size: 32px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+form {
+	display: grid;
+	gap: 14px;
+	background: var(--card-strong);
+	padding: 22px;
+	border-radius: 20px;
+	border: 1px solid var(--border);
+}
+
+select,
+input {
+	width: 100%;
+	padding: 13px 14px;
+	border-radius: 14px;
+	border: 1px solid #dbe2ea;
+	background: #fff;
+	font-size: 15px;
+	outline: none;
+	transition: 0.2s ease;
+}
+
+select:focus,
+input:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+}
+
+button {
+	padding: 14px 16px;
+	border: none;
+	border-radius: 14px;
+	background: linear-gradient(135deg, var(--success), #22c55e);
+	color: white;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: 0.2s ease;
+	box-shadow: 0 12px 24px rgba(34,197,94,0.2);
+}
+
+button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 16px 28px rgba(34,197,94,0.26);
+}
+
+.message {
+	margin-top: 18px;
+	text-align: center;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--success);
+}
+
+@media (max-width: 768px) {
+	.container {
+		padding: 22px 14px;
+		border-radius: 22px;
+	}
+
+	.back-btn {
+		position: static;
+		display: inline-block;
+		margin-bottom: 18px;
+	}
+
+	h1 {
+		font-size: 28px;
+	}
+
+	form {
+		padding: 16px;
+	}
+}
